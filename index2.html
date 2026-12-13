@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tani Makmur | Admin Website</title>
+    <link rel="stylesheet" href="CSS/style.css" />
+    <link rel="stylesheet" href="CSS/admin.css" />
+  </head>
+  <body>
+    <header class="admin-header">
+      <a class="admin-brand" href="index.html">Tani<span>Makmur</span></a>
+      <div class="admin-header-actions">
+        <a class="admin-back-link" href="TaniMakmur-Mobile.html"
+          >Buka TaniMakmur-Mobile</a
+        >
+        <a class="admin-back-link" href="index.html">Kembali ke situs</a>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <section
+        class="admin-panel admin-content-panel"
+        aria-labelledby="site-content-title"
+      >
+        <p class="admin-eyebrow">Pengaturan Situs</p>
+        <h2 id="site-content-title">Kelola Konten Website Mobile</h2>
+        <p class="admin-list-note">
+          Perbarui teks yang tampil di situs pada origin yang sama. GitHub
+          Pages adalah hosting statis, jadi perubahan yang disimpan di panel
+          ini hanya ada di browser ini dan tidak mengubah file GitHub atau
+          tampilan pengunjung lain.
+        </p>
+        <form class="admin-form" id="site-content-form">
+          <div class="admin-content-grid">
+            <div class="admin-field">
+              <label for="site-hero-title">Judul utama</label>
+              <input
+                id="site-hero-title"
+                name="heroTitle"
+                maxlength="100"
+                required
+              />
+            </div>
+            <div class="admin-field">
+              <label for="site-hero-highlight">Kata yang disorot</label>
+              <input
+                id="site-hero-highlight"
+                name="heroHighlight"
+                maxlength="50"
+                required
+              />
+            </div>
+            <div class="admin-field">
+              <label for="site-hero-suffix">Akhiran judul</label>
+              <input
+                id="site-hero-suffix"
+                name="heroSuffix"
+                maxlength="80"
+                required
+              />
+            </div>
+            <div class="admin-field">
+              <label for="site-hero-button">Teks tombol utama</label>
+              <input
+                id="site-hero-button"
+                name="heroButton"
+                maxlength="40"
+                required
+              />
+            </div>
+            <div class="admin-field admin-content-wide">
+              <label for="site-hero-description">Deskripsi beranda</label>
+              <textarea
+                id="site-hero-description"
+                name="heroDescription"
+                rows="3"
+                maxlength="300"
+                required
+              ></textarea>
+            </div>
+            <div class="admin-field admin-content-wide">
+              <label for="site-catalog-description"
+                >Deskripsi katalog produk</label
+              >
+              <textarea
+                id="site-catalog-description"
+                name="catalogDescription"
+                rows="2"
+                maxlength="250"
+                required
+              ></textarea>
+            </div>
+            <div class="admin-field admin-content-wide">
+              <label for="site-about-heading">Judul bagian Tentang Kami</label>
+              <input
+                id="site-about-heading"
+                name="aboutHeading"
+                maxlength="100"
+                required
+              />
+            </div>
+            <div class="admin-field admin-content-wide">
+              <label for="site-about-subheading">Subjudul Tentang Kami</label>
+              <input
+                id="site-about-subheading"
+                name="aboutSubheading"
+                maxlength="150"
+                required
+              />
+            </div>
+            <div class="admin-field admin-content-wide">
+              <label for="site-about-paragraph-one"
+                >Paragraf Tentang Kami 1</label
+              >
+              <textarea
+                id="site-about-paragraph-one"
+                name="aboutParagraphOne"
+                rows="3"
+                maxlength="400"
+                required
+              ></textarea>
+            </div>
+            <div class="admin-field admin-content-wide">
+              <label for="site-about-paragraph-two"
+                >Paragraf Tentang Kami 2</label
+              >
+              <textarea
+                id="site-about-paragraph-two"
+                name="aboutParagraphTwo"
+                rows="3"
+                maxlength="500"
+                required
+              ></textarea>
+            </div>
+            <div class="admin-field admin-content-wide">
+              <label for="site-contact-description">Deskripsi kontak</label>
+              <textarea
+                id="site-contact-description"
+                name="contactDescription"
+                rows="2"
+                maxlength="250"
+                required
+              ></textarea>
+            </div>
+            <div class="admin-field">
+              <label for="site-contact-heading">Judul bagian Kontak</label>
+              <input
+                id="site-contact-heading"
+                name="contactHeading"
+                maxlength="80"
+                required
+              />
+            </div>
+            <div class="admin-field">
+              <label for="site-whatsapp">Nomor WhatsApp</label>
+              <input
+                id="site-whatsapp"
+                name="whatsappNumber"
+                type="tel"
+                maxlength="24"
+                required
+              />
+            </div>
+            <div class="admin-field">
+              <label for="site-email">Email</label>
+              <input
+                id="site-email"
+                name="email"
+                type="email"
+                maxlength="120"
+                required
+              />
+            </div>
+            <div class="admin-field admin-content-wide">
+              <label for="site-address">Alamat</label>
+              <input
+                id="site-address"
+                name="address"
+                maxlength="180"
+                required
+              />
+            </div>
+          </div>
+          <div class="admin-content-actions">
+            <button class="admin-submit" type="submit">Simpan Konten</button>
+            <button class="admin-reset" id="reset-site-content" type="button">
+              Pulihkan Konten Awal
+            </button>
+          </div>
+          <p
+            class="admin-status"
+            id="site-content-status"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </form>
+      </section>
+
+      <section
+        class="admin-panel admin-sales-panel"
+        aria-labelledby="sales-report-title"
+      >
+        <div class="admin-sales-heading">
+          <div>
+            <p class="admin-eyebrow">Ringkasan Penjualan</p>
+            <h2 id="sales-report-title">Laporan Penjualan</h2>
+          </div>
+          <div class="admin-sales-actions">
+            <button class="admin-export" id="print-sales" type="button">
+              Cetak
+            </button>
+            <button class="admin-export" id="export-sales" type="button">
+              Ekspor CSV
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-sales-summary">
+          <article class="admin-sales-stat">
+            <span>Total Pendapatan</span>
+            <strong id="sales-total-revenue">Rp0</strong>
+          </article>
+          <article class="admin-sales-stat">
+            <span>Jumlah Pesanan</span>
+            <strong id="sales-total-orders">0</strong>
+          </article>
+          <article class="admin-sales-stat">
+            <span>Produk Terjual</span>
+            <strong id="sales-total-products">0</strong>
+          </article>
+        </div>
+
+        <div class="admin-sales-table-wrap">
+          <table class="admin-sales-table">
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Produk</th>
+                <th>Jumlah</th>
+                <th>Harga Satuan</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody id="sales-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="admin-panel" aria-labelledby="admin-title">
+        <p class="admin-eyebrow">Area Admin Lokal</p>
+        <h1 id="admin-title">Kelola Produk</h1>
+        <p class="admin-notice">
+          Produk disimpan di penyimpanan browser. Toko membacanya jika halaman
+          admin dan toko berbagi origin yang sama. Saat membuka file HTML
+          langsung, browser tertentu dapat memisahkan penyimpanan tiap file.
+          Data tidak tersinkron ke perangkat atau pengunjung lain.
+        </p>
+
+        <form class="admin-form" id="product-form">
+          <div class="admin-field">
+            <label for="product-name">Nama produk</label>
+            <input
+              id="product-name"
+              name="name"
+              type="text"
+              maxlength="80"
+              required
+            />
+          </div>
+          <div class="admin-field">
+            <label for="product-price">Harga (Rp)</label>
+            <input
+              id="product-price"
+              name="price"
+              type="number"
+              min="1"
+              step="1"
+              inputmode="numeric"
+              required
+            />
+          </div>
+          <div class="admin-field">
+            <label for="product-unit">Satuan</label>
+            <input
+              id="product-unit"
+              name="unit"
+              type="text"
+              maxlength="24"
+              value="bungkus"
+              required
+            />
+          </div>
+          <div class="admin-field">
+            <label for="product-description">Deskripsi</label>
+            <textarea
+              id="product-description"
+              name="description"
+              rows="4"
+              maxlength="250"
+              required
+            ></textarea>
+          </div>
+          <div class="admin-field">
+            <label for="product-image">Gambar produk (opsional)</label>
+            <input
+              id="product-image"
+              name="image"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+            />
+            <p class="admin-field-hint">
+              Gambar akan diperkecil dan disimpan di browser. Maksimal ukuran
+              file awal 8 MB.
+            </p>
+            <img
+              class="admin-new-image-preview"
+              id="new-product-image-preview"
+              alt="Pratinjau gambar produk"
+              hidden
+            />
+          </div>
+          <button class="admin-submit" type="submit">Tambah Produk</button>
+          <p
+            class="admin-status"
+            id="admin-status"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </form>
+      </section>
+
+      <section class="admin-panel" aria-labelledby="product-list-title">
+        <h2 id="product-list-title">Produk di toko</h2>
+        <p class="admin-list-note">
+          Anda dapat mengganti gambar produk bawaan maupun produk tambahan.
+          Perubahan tersimpan di browser dan origin yang sama.
+        </p>
+        <div class="admin-product-list" id="custom-product-list"></div>
+      </section>
+    </main>
+
+    <script src="CSS/js/admin.js"></script>
+  </body>
+</html>

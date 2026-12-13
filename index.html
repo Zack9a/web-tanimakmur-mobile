@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tani Makmur | Bibit Sayuran Berkualitas</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- My Style -->
+    <link rel="stylesheet" href="CSS/style.css" />
+  </head>
+
+  <body>
+    <!-- Navbar start -->
+    <nav class="navbar">
+      <a href="#" class="navbar-logo">tani<span>makmur</span>.</a>
+
+      <div class="navbar-nav" id="primary-navigation">
+        <a href="#home">Beranda</a>
+        <a href="#about">Tentang Kami</a>
+        <a href="#menu">Produk</a>
+        <a href="#contact">Kontak</a>
+        <a href="index2.html">Kelola Situs</a>
+      </div>
+
+      <div class="navbar-extra">
+        <button
+          type="button"
+          id="search"
+          aria-label="Cari produk"
+          aria-expanded="false"
+          aria-controls="search-panel"
+        >
+          <svg
+            class="icon"
+            aria-hidden="true"
+            focusable="false"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+        </button>
+        <button
+          type="button"
+          id="shopping-cart"
+          aria-label="Buka keranjang"
+          aria-expanded="false"
+          aria-controls="cart-panel"
+        >
+          <svg
+            class="icon"
+            aria-hidden="true"
+            focusable="false"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path
+              d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
+            ></path>
+          </svg>
+          <span class="cart-count" id="cart-count" aria-live="polite">0</span>
+        </button>
+        <button
+          type="button"
+          id="hamburger-menu"
+          aria-label="Buka menu"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+        >
+          <svg
+            class="icon"
+            aria-hidden="true"
+            focusable="false"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path d="M3 6h18M3 12h18M3 18h18"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <form class="search-panel" id="search-panel" role="search" hidden>
+      <label for="product-search">Cari produk</label>
+      <div class="search-field">
+        <input
+          id="product-search"
+          type="search"
+          placeholder="Cari bibit cabai, sawi, tomat..."
+          autocomplete="off"
+        />
+        <button type="button" id="close-search" aria-label="Tutup pencarian">
+          <svg
+            class="icon"
+            aria-hidden="true"
+            focusable="false"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path d="m18 6-12 12M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <p id="search-status" aria-live="polite">
+        Masukkan nama produk untuk mulai mencari.
+      </p>
+    </form>
+
+    <aside
+      class="cart-panel"
+      id="cart-panel"
+      aria-label="Keranjang belanja"
+      hidden
+    >
+      <div class="cart-heading">
+        <h2>Keranjang Belanja</h2>
+        <button type="button" id="close-cart" aria-label="Tutup keranjang">
+          <svg
+            class="icon"
+            aria-hidden="true"
+            focusable="false"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path d="m18 6-12 12M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <h3 class="cart-section-title">Tambah Produk</h3>
+      <div id="cart-catalog" class="cart-catalog"></div>
+      <h3 class="cart-section-title">Produk di Keranjang</h3>
+      <div id="cart-items" class="cart-items"></div>
+      <p class="cart-total">
+        Total belanja: <strong id="cart-total">Rp0</strong>
+      </p>
+      <p id="cart-status" class="cart-status" aria-live="polite"></p>
+    </aside>
+
+    <div
+      class="cart-toast"
+      id="cart-toast"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+
+    <dialog
+      class="checkout-dialog"
+      id="checkout-dialog"
+      aria-labelledby="checkout-title"
+    >
+      <form class="checkout-form" id="checkout-form">
+        <div class="checkout-heading">
+          <h2 id="checkout-title">Checkout Langsung</h2>
+          <button type="button" id="close-checkout" aria-label="Tutup checkout">
+            Tutup
+          </button>
+        </div>
+        <p class="checkout-notice">
+          Periksa jumlah dan total berikut. Form ini hanya menampilkan ringkasan;
+          pesanan belum dikirim dan pembayaran belum diproses.
+        </p>
+        <div class="checkout-summary">
+          <p>Produk: <strong id="checkout-product-name"></strong></p>
+          <p>Harga satuan: <strong id="checkout-unit-price"></strong></p>
+          <label for="checkout-quantity">Jumlah dibeli</label>
+          <input
+            class="product-quantity"
+            id="checkout-quantity"
+            type="number"
+            min="1"
+            step="1"
+            value="1"
+            inputmode="numeric"
+            required
+          />
+          <p>Total: <strong id="checkout-total"></strong></p>
+        </div>
+        <button class="checkout-confirm" type="submit">Konfirmasi Checkout</button>
+        <p id="checkout-status" class="checkout-status" role="status" aria-live="polite"></p>
+      </form>
+    </dialog>
+
+    <!-- Navbar end -->
+
+    <!-- Hero Section start -->
+    <section class="hero" id="home">
+      <!-- Konten halaman Home -->
+      <main class="content">
+        <h1 id="hero-title">Bibit Sayuran <span>Berkualitas</span> untuk Kebun Anda</h1>
+        <p id="hero-description">
+          Temukan bibit cabai, sawi, tomat, dan terong pilihan untuk memulai
+          kebun di rumah.
+        </p>
+        <a href="#menu" class="cta" id="hero-button">Lihat Produk</a>
+      </main>
+    </section>
+    <!-- Hero Section end -->
+
+    <!-- About Section start -->
+    <section id="about" class="about">
+      <h2 id="about-heading"><span>Tentang</span> Kami</h2>
+      <div class="row">
+        <div class="about-img">
+          <img src="img/tentang-kami.jpg.jpg" alt="Tentang Kami" />
+        </div>
+        <div class="content">
+          <h3 id="about-subheading">Menyediakan bibit berkualitas dan mendukung petani lokal</h3>
+          <p id="about-paragraph-one">
+            Tani Makmur membantu Anda mendapatkan bibit sayuran pilihan dari
+            petani mitra dengan mudah.
+          </p>
+          <p id="about-paragraph-two">
+            Setiap bibit dipilih dengan cermat dan dikemas dengan baik agar
+            siap ditanam. Kami berkomitmen mendukung petani lokal dan membantu
+            masyarakat memulai kebun yang produktif.
+          </p>
+        </div>
+      </div>
+    </section>
+    <!-- About Section end -->
+
+    <!-- Menu Section start -->
+    <section id="menu" class="menu">
+      <h2><span>Produk</span> Pilihan Kami</h2>
+      <p class="catalog-note" id="catalog-description">
+        Pilih bibit sayuran berkualitas untuk kebun rumah atau lahan pertanian.
+      </p>
+      <div class="product-list" id="product-list">
+        <article class="product-card" data-product-id="bibit-cabai">
+          <img src="img/tentang-kami.jpg.jpg" alt="Kemasan produk" />
+          <div class="product-info">
+            <h3>Bibit Cabai</h3>
+            <p>Bibit cabai pilihan untuk ditanam di kebun maupun pot.</p>
+            <strong>Rp15.000 per bungkus</strong>
+            <div class="product-purchase-controls">
+              <label class="product-quantity-label" for="quantity-bibit-cabai">Jumlah Bibit Cabai yang dibeli</label>
+              <input
+                class="product-quantity"
+                id="quantity-bibit-cabai"
+                type="number"
+                min="1"
+                step="1"
+                value="1"
+                inputmode="numeric"
+                required
+              />
+              <div class="product-actions">
+                <button type="button" class="add-to-cart" data-product-id="bibit-cabai">Tambah ke Keranjang</button>
+                <button type="button" class="checkout-now" data-product-id="bibit-cabai" aria-label="Checkout langsung Bibit Cabai">Checkout Langsung</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="product-card" data-product-id="bibit-sawi">
+          <img src="img/tentang-kami.jpg.jpg" alt="Kemasan produk" />
+          <div class="product-info">
+            <h3>Bibit Sawi</h3>
+            <p>Bibit sawi berkualitas yang cocok untuk kebun rumah.</p>
+            <strong>Rp25.000 per bungkus</strong>
+            <div class="product-purchase-controls">
+              <label class="product-quantity-label" for="quantity-bibit-sawi">Jumlah Bibit Sawi yang dibeli</label>
+              <input
+                class="product-quantity"
+                id="quantity-bibit-sawi"
+                type="number"
+                min="1"
+                step="1"
+                value="1"
+                inputmode="numeric"
+                required
+              />
+              <div class="product-actions">
+                <button type="button" class="add-to-cart" data-product-id="bibit-sawi">Tambah ke Keranjang</button>
+                <button type="button" class="checkout-now" data-product-id="bibit-sawi" aria-label="Checkout langsung Bibit Sawi">Checkout Langsung</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="product-card" data-product-id="bibit-tomat">
+          <img src="img/tentang-kami.jpg.jpg" alt="Kemasan produk" />
+          <div class="product-info">
+            <h3>Bibit Tomat</h3>
+            <p>Bibit tomat pilihan untuk ditanam di rumah atau lahan pertanian.</p>
+            <strong>Rp20.000 per bungkus</strong>
+            <div class="product-purchase-controls">
+              <label class="product-quantity-label" for="quantity-bibit-tomat">Jumlah Bibit Tomat yang dibeli</label>
+              <input
+                class="product-quantity"
+                id="quantity-bibit-tomat"
+                type="number"
+                min="1"
+                step="1"
+                value="1"
+                inputmode="numeric"
+                required
+              />
+              <div class="product-actions">
+                <button type="button" class="add-to-cart" data-product-id="bibit-tomat">Tambah ke Keranjang</button>
+                <button type="button" class="checkout-now" data-product-id="bibit-tomat" aria-label="Checkout langsung Bibit Tomat">Checkout Langsung</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="product-card" data-product-id="bibit-terong">
+          <img src="img/tentang-kami.jpg.jpg" alt="Kemasan produk" />
+          <div class="product-info">
+            <h3>Bibit Terong</h3>
+            <p>Bibit terong berkualitas untuk kebun rumah maupun lahan pertanian.</p>
+            <strong>Rp35.000 per bungkus</strong>
+            <div class="product-purchase-controls">
+              <label class="product-quantity-label" for="quantity-bibit-terong">Jumlah Bibit Terong yang dibeli</label>
+              <input
+                class="product-quantity"
+                id="quantity-bibit-terong"
+                type="number"
+                min="1"
+                step="1"
+                value="1"
+                inputmode="numeric"
+                required
+              />
+              <div class="product-actions">
+                <button type="button" class="add-to-cart" data-product-id="bibit-terong">Tambah ke Keranjang</button>
+                <button type="button" class="checkout-now" data-product-id="bibit-terong" aria-label="Checkout langsung Bibit Terong">Checkout Langsung</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p id="no-products" class="no-products" hidden>
+        Produk tidak ditemukan. Coba kata kunci lain.
+      </p>
+    </section>
+    <!-- Menu Section end -->
+
+    <!-- Contact Section start -->
+    <section id="contact" class="contact">
+      <h2 id="contact-heading"><span>Kontak</span> Kami</h2>
+      <p id="contact-description">
+        Ada pertanyaan atau ingin memesan? Kami siap membantu melalui WhatsApp.
+      </p>
+      <ul>
+        <li>
+          WhatsApp Admin:
+          <a id="contact-whatsapp" href="https://wa.me/6283128451393">0831 2845 1393</a>
+        </li>
+        <li>Email: <span id="contact-email">info@tanimakmur.com</span></li>
+        <li>Alamat: <span id="contact-address">Kotabumi, Lampung Utara, Lampung</span></li>
+      </ul>
+    </section>
+    <!-- Contact Section end -->
+
+    <!-- MY Javascript -->
+    <script src="CSS/js/script.js"></script>
+  </body>
+</html>
