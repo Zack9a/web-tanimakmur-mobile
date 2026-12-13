@@ -285,6 +285,58 @@
         font-size: 1.2rem;
       }
 
+      .search-results {
+        display: grid;
+        gap: 0.6rem;
+        margin: 0.8rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .search-result {
+        display: grid;
+        grid-template-columns: 4.8rem minmax(0, 1fr);
+        align-items: center;
+        gap: 1rem;
+        width: 100%;
+        padding: 0.7rem;
+        border: 1px solid #eee;
+        border-radius: 0.5rem;
+        background: #fff;
+        color: #222;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .search-result:hover,
+      .search-result:focus-visible {
+        border-color: var(--primary);
+        background: #f8fbf6;
+      }
+
+      .search-result img {
+        width: 4.8rem;
+        height: 4.8rem;
+        border-radius: 0.4rem;
+        object-fit: cover;
+      }
+
+      .search-result span {
+        display: grid;
+        gap: 0.25rem;
+        min-width: 0;
+      }
+
+      .search-result strong {
+        font-size: 1.2rem;
+      }
+
+      .search-result small {
+        color: #555;
+        font-size: 1.1rem;
+      }
+
       .cart-heading {
         display: flex;
         justify-content: space-between;
@@ -863,7 +915,7 @@
   <body>
     <!-- Navbar start -->
     <nav class="navbar">
-      <a href="#" class="navbar-logo">tani<span>makmur</span>.</a>
+      <a href="index2.html" class="navbar-logo">tani<span>makmur</span>.</a>
 
       <div class="navbar-nav" id="primary-navigation">
         <a href="#home">Beranda</a>
@@ -971,7 +1023,11 @@
       <p id="search-status" aria-live="polite">
         Masukkan nama produk untuk mulai mencari.
       </p>
-      <ul id="search-results" class="search-results" aria-label="Hasil pencarian"></ul>
+      <ul
+        id="search-results"
+        class="search-results"
+        aria-label="Hasil pencarian"
+      ></ul>
     </form>
 
     <aside
@@ -1333,6 +1389,7 @@
       const searchPanel = document.querySelector("#search-panel");
       const searchInput = document.querySelector("#product-search");
       const searchStatus = document.querySelector("#search-status");
+      const searchResults = document.querySelector("#search-results");
       const productList = document.querySelector("#product-list");
       let productCards = [...document.querySelectorAll(".product-card")];
       const noProducts = document.querySelector("#no-products");
@@ -1925,19 +1982,68 @@
         searchInput.addEventListener("input", () => {
           const query = searchInput.value.trim().toLocaleLowerCase("id");
           let visibleCount = 0;
+          searchResults.replaceChildren();
 
           productCards.forEach((card) => {
             const matches = card.textContent
               .toLocaleLowerCase("id")
               .includes(query);
             card.hidden = !matches;
-            if (matches) visibleCount += 1;
+            if (!matches) return;
+
+            visibleCount += 1;
+            if (!query) return;
+
+            const image = card.querySelector("img");
+            const name = card.querySelector(".product-info h3");
+            const price = card.querySelector(".product-info strong");
+            const resultButton = document.createElement("button");
+            resultButton.type = "button";
+            resultButton.className = "search-result";
+            resultButton.dataset.productId = card.dataset.productId;
+            resultButton.setAttribute("aria-label", `Lihat ${name.textContent}`);
+
+            if (image) {
+              const resultImage = document.createElement("img");
+              resultImage.src = image.src;
+              resultImage.alt = "";
+              resultButton.append(resultImage);
+            }
+
+            const details = document.createElement("span");
+            const resultName = document.createElement("strong");
+            resultName.textContent = name.textContent;
+            details.append(resultName);
+
+            if (price) {
+              const resultPrice = document.createElement("small");
+              resultPrice.textContent = price.textContent;
+              details.append(resultPrice);
+            }
+
+            resultButton.append(details);
+            const resultItem = document.createElement("li");
+            resultItem.append(resultButton);
+            searchResults.append(resultItem);
           });
 
           noProducts.hidden = visibleCount > 0;
           searchStatus.textContent = query
             ? `${visibleCount} produk ditemukan.`
             : "Masukkan nama produk untuk mulai mencari.";
+        });
+
+        searchResults.addEventListener("click", (event) => {
+          const resultButton = event.target.closest(".search-result");
+          if (!resultButton) return;
+
+          const productCard = productCards.find(
+            (card) => card.dataset.productId === resultButton.dataset.productId,
+          );
+          if (!productCard) return;
+
+          setPanel(searchPanel, searchButton, false);
+          productCard.scrollIntoView({ behavior: "smooth", block: "center" });
         });
       }
 
@@ -2079,67 +2185,9 @@
         }
       });
     </script>
-  <script>
-(() => {
-  const panel = document.querySelector('#search-panel');
-  const input = document.querySelector('#product-search');
-  const results = document.querySelector('#search-results');
-  const searchButton = document.querySelector('#search');
-  if (!panel || !input || !results) return;
-
-  const style = document.createElement('style');
-  style.textContent = '.search-results{display:grid;gap:.6rem;margin:.8rem 0 0;padding:0;list-style:none}.search-result{display:grid;grid-template-columns:4.8rem minmax(0,1fr);align-items:center;gap:1rem;width:100%;padding:.7rem;border:1px solid #eee;border-radius:.5rem;background:#fff;color:#222;font:inherit;text-align:left;cursor:pointer}.search-result:hover,.search-result:focus-visible{border-color:var(--primary);background:#f8fbf6}.search-result img{width:4.8rem;height:4.8rem;border-radius:.4rem;object-fit:cover}.search-result span{display:grid;gap:.25rem;min-width:0}.search-result strong{font-size:1.2rem}.search-result small{color:#555;font-size:1.1rem}';
-  document.head.append(style);
-
-  input.addEventListener('input', () => {
-    const query = input.value.trim().toLocaleLowerCase('id');
-    results.replaceChildren();
-    if (!query) return;
-
-    document.querySelectorAll('#product-list .product-card').forEach((card) => {
-      if (card.hidden) return;
-      const name = card.querySelector('.product-info h3');
-      const price = card.querySelector('.product-info strong');
-      const image = card.querySelector('img');
-      if (!name) return;
-
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'search-result';
-      button.dataset.productId = card.dataset.productId;
-      button.setAttribute('aria-label', 'Lihat ' + name.textContent);
-      if (image) {
-        const resultImage = document.createElement('img');
-        resultImage.src = image.src;
-        resultImage.alt = '';
-        button.append(resultImage);
-      }
-      const details = document.createElement('span');
-      const resultName = document.createElement('strong');
-      resultName.textContent = name.textContent;
-      details.append(resultName);
-      if (price) {
-        const resultPrice = document.createElement('small');
-        resultPrice.textContent = price.textContent;
-        details.append(resultPrice);
-      }
-      button.append(details);
-      const item = document.createElement('li');
-      item.append(button);
-      results.append(item);
-    });
-  });
-
-  results.addEventListener('click', (event) => {
-    const button = event.target.closest('.search-result');
-    if (!button) return;
-    const card = [...document.querySelectorAll('#product-list .product-card')].find((item) => item.dataset.productId === button.dataset.productId);
-    if (!card) return;
-    panel.hidden = true;
-    if (searchButton) searchButton.setAttribute('aria-expanded', 'false');
-    card.scrollIntoView({behavior: 'smooth', block: 'center'});
-  });
-})();
-</script>
-</body>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="CSS/js/supabase-config.js"></script>
+    <script src="CSS/js/supabase-client.js"></script>
+    <script src="CSS/js/online-store.js"></script>
+  </body>
 </html>

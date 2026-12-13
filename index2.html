@@ -15,10 +15,54 @@
           >Buka TaniMakmur-Mobile</a
         >
         <a class="admin-back-link" href="index.html">Kembali ke situs</a>
+        <button class="admin-logout" id="admin-logout" type="button" hidden>
+          Keluar
+        </button>
       </div>
     </header>
 
-    <main class="admin-main">
+    <section
+      class="admin-panel admin-login-panel"
+      id="admin-login"
+      aria-labelledby="admin-login-title"
+    >
+      <p class="admin-eyebrow">Area Admin</p>
+      <h1 id="admin-login-title">Masuk ke panel pengelola</h1>
+      <p class="admin-list-note">
+        Masuk menggunakan akun admin Supabase yang sudah diizinkan.
+      </p>
+      <form class="admin-form" id="admin-login-form">
+        <div class="admin-field">
+          <label for="admin-email">Email</label>
+          <input
+            id="admin-email"
+            name="email"
+            type="email"
+            autocomplete="username"
+            required
+          />
+        </div>
+        <div class="admin-field">
+          <label for="admin-password">Kata sandi</label>
+          <input
+            id="admin-password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+        <button class="admin-submit" type="submit">Masuk</button>
+        <p
+          class="admin-status"
+          id="admin-login-status"
+          role="status"
+          aria-live="polite"
+        ></p>
+      </form>
+    </section>
+
+    <main class="admin-main" id="admin-app" hidden>
       <section
         class="admin-panel admin-content-panel"
         aria-labelledby="site-content-title"
@@ -26,10 +70,8 @@
         <p class="admin-eyebrow">Pengaturan Situs</p>
         <h2 id="site-content-title">Kelola Konten Website Mobile</h2>
         <p class="admin-list-note">
-          Perbarui teks yang tampil di situs pada origin yang sama. GitHub
-          Pages adalah hosting statis, jadi perubahan yang disimpan di panel
-          ini hanya ada di browser ini dan tidak mengubah file GitHub atau
-          tampilan pengunjung lain.
+          Perubahan disimpan online dan akan tampil bagi semua pengunjung
+          setelah mereka memuat ulang situs.
         </p>
         <form class="admin-form" id="site-content-form">
           <div class="admin-content-grid">
@@ -215,6 +257,10 @@
             </button>
           </div>
         </div>
+        <p class="admin-list-note">
+          Ringkasan ini masih tersimpan di browser ini. Checkout situs saat ini
+          hanya membuat ringkasan dan belum memproses atau mengirim pesanan.
+        </p>
 
         <div class="admin-sales-summary">
           <article class="admin-sales-stat">
@@ -248,13 +294,11 @@
       </section>
 
       <section class="admin-panel" aria-labelledby="admin-title">
-        <p class="admin-eyebrow">Area Admin Lokal</p>
+        <p class="admin-eyebrow">Katalog Online</p>
         <h1 id="admin-title">Kelola Produk</h1>
         <p class="admin-notice">
-          Produk disimpan di penyimpanan browser. Toko membacanya jika halaman
-          admin dan toko berbagi origin yang sama. Saat membuka file HTML
-          langsung, browser tertentu dapat memisahkan penyimpanan tiap file.
-          Data tidak tersinkron ke perangkat atau pengunjung lain.
+          Produk yang disimpan di sini akan tersedia pada katalog publik di
+          semua perangkat.
         </p>
 
         <form class="admin-form" id="product-form">
@@ -310,8 +354,8 @@
               accept="image/jpeg,image/png,image/webp"
             />
             <p class="admin-field-hint">
-              Gambar akan diperkecil dan disimpan di browser. Maksimal ukuran
-              file awal 8 MB.
+              Gambar akan diperkecil dan disimpan di Supabase Storage. Maksimal
+              ukuran file awal 8 MB.
             </p>
             <img
               class="admin-new-image-preview"
@@ -334,12 +378,15 @@
         <h2 id="product-list-title">Produk di toko</h2>
         <p class="admin-list-note">
           Anda dapat mengganti gambar produk bawaan maupun produk tambahan.
-          Perubahan tersimpan di browser dan origin yang sama.
+          Perubahan gambar tersimpan online.
         </p>
         <div class="admin-product-list" id="custom-product-list"></div>
       </section>
     </main>
 
-    <script src="CSS/js/admin.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="CSS/js/supabase-config.js"></script>
+    <script src="CSS/js/supabase-client.js"></script>
+    <script src="CSS/js/online-admin.js"></script>
   </body>
 </html>
