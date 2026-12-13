@@ -12,5 +12,4 @@ Di repository, buka **Settings → Pages**, pilih **Deploy from a branch**, lalu
 
 ## Catatan panel admin
 
-Panel `index2.html` menyimpan perubahan di `localStorage` browser pada origin yang sama. GitHub Pages tidak menyediakan backend, jadi perubahan tersebut tidak mengubah file repository dan tidak otomatis terlihat oleh pengunjung lain. Untuk menerbitkan perubahan ke semua pengunjung, ubah file situs lalu commit ke repository.# web-tanimakmur-mobile
-web
+Panel `index2.html` menyimpan perubahan di `localStorage` browser pada origin yang sama. GitHub Pages tidak menyediakan backend, jadi perubahan tersebut tidak mengubah file repository dan tidak otomatis terlihat oleh pengunjung lain. Untuk menerbitkan perubahan ke semua pengunjung, ubah file situs lalu commit ke repository.
