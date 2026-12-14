@@ -1085,8 +1085,8 @@
         </div>
         <p class="checkout-notice">
           Periksa jumlah dan total berikut. Konfirmasi akan mencatat transaksi
-          pada laporan penjualan di browser. Pesanan belum dikirim dan pembayaran
-          belum diproses.
+          pada laporan penjualan di browser. Pesanan belum dikirim dan
+          pembayaran belum diproses.
         </p>
         <div class="checkout-summary">
           <p>Produk: <strong id="checkout-product-name"></strong></p>
@@ -1123,9 +1123,13 @@
       <!-- Konten halaman Home -->
       <main class="content">
         <h1>
-          <span class="hero-title-plain" id="hero-title-before">Bibit Sayuran</span>
+          <span class="hero-title-plain" id="hero-title-before"
+            >Bibit Sayuran</span
+          >
           <span id="hero-title-highlight">Berkualitas</span>
-          <span class="hero-title-plain" id="hero-title-after">untuk Kebun Anda</span>
+          <span class="hero-title-plain" id="hero-title-after"
+            >untuk Kebun Anda</span
+          >
         </h1>
         <p id="hero-description">
           Temukan bibit cabai, sawi, tomat, dan terong pilihan untuk memulai
@@ -1147,7 +1151,9 @@
           />
         </div>
         <div class="content">
-          <h3 id="about-subheading">Menyediakan bibit berkualitas dan mendukung petani lokal</h3>
+          <h3 id="about-subheading">
+            Menyediakan bibit berkualitas dan mendukung petani lokal
+          </h3>
           <p id="about-paragraph-one">
             Tani Makmur membantu Anda mendapatkan bibit sayuran pilihan dari
             petani mitra dengan mudah.
@@ -1361,10 +1367,15 @@
       <ul>
         <li>
           WhatsApp Admin:
-          <a id="contact-whatsapp" href="https://wa.me/6283128451393">0831 2845 1393</a>
+          <a id="contact-whatsapp" href="https://wa.me/6283128451393"
+            >0831 2845 1393</a
+          >
         </li>
         <li>Email: <span id="contact-email">info@tanimakmur.com</span></li>
-        <li>Alamat: <span id="contact-address">Kotabumi, Lampung Utara, Lampung</span></li>
+        <li>
+          Alamat:
+          <span id="contact-address">Kotabumi, Lampung Utara, Lampung</span>
+        </li>
       </ul>
     </section>
     <!-- Contact Section end -->
@@ -1626,7 +1637,9 @@
           });
           const phoneDigits = content.whatsappNumber.replace(/\D/g, "");
           if (phoneDigits.length < 8 || phoneDigits.length > 15) {
-            throw new TypeError("Nomor WhatsApp pada pengaturan website tidak valid.");
+            throw new TypeError(
+              "Nomor WhatsApp pada pengaturan website tidak valid.",
+            );
           }
           return content;
         } catch (error) {
@@ -2001,7 +2014,10 @@
             resultButton.type = "button";
             resultButton.className = "search-result";
             resultButton.dataset.productId = card.dataset.productId;
-            resultButton.setAttribute("aria-label", `Lihat ${name.textContent}`);
+            resultButton.setAttribute(
+              "aria-label",
+              `Lihat ${name.textContent}`,
+            );
 
             if (image) {
               const resultImage = document.createElement("img");
